@@ -5,16 +5,18 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { logout } from '@/routes';
 import { send } from '@/routes/verification';
+import { useTranslations } from '@tooinfinity/lingua-react';
 
 export default function VerifyEmail({ status }: { status?: string }) {
+    const { __ } = useTranslations();
+
     return (
         <>
-            <Head title="Email verification" />
+            <Head title={__('messages.auth.email_verification_title')} />
 
             {status === 'verification-link-sent' && (
                 <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address
-                    you provided during registration.
+                    {__('messages.auth.verification_link_sent')}
                 </div>
             )}
 
@@ -27,14 +29,14 @@ export default function VerifyEmail({ status }: { status?: string }) {
                             variant="secondary"
                         >
                             {processing && <Spinner />}
-                            Resend verification email
+                            {__('messages.auth.resend_verification')}
                         </Button>
 
                         <TextLink
                             href={logout()}
                             className="mx-auto block text-sm"
                         >
-                            Log out
+                            {__('messages.account_menu.log_out')}
                         </TextLink>
                     </>
                 )}

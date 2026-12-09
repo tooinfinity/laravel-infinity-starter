@@ -15,22 +15,26 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { useTranslations } from '@tooinfinity/lingua-react';
 
 export default function DeleteUser() {
+    const { __ } = useTranslations();
     const passwordInput = useRef<HTMLInputElement>(null);
 
     return (
         <div className="space-y-6">
             <Heading
                 variant="small"
-                title="Delete account"
-                description="Delete your account and all of its resources"
+                title={__('messages.settings.delete_account')}
+                description={__('messages.settings.delete_account_description')}
             />
             <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
                 <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
-                    <p className="font-medium">Warning</p>
+                    <p className="font-medium">
+                        {__('messages.settings.warning')}
+                    </p>
                     <p className="text-sm">
-                        Please proceed with caution, this cannot be undone.
+                        {__('messages.settings.delete_warning')}
                     </p>
                 </div>
 
@@ -43,17 +47,16 @@ export default function DeleteUser() {
                             />
                         }
                     >
-                        Delete account
+                        {__('messages.settings.delete_account')}
                     </DialogTrigger>
                     <DialogContent>
                         <DialogTitle>
-                            Are you sure you want to delete your account?
+                            {__('messages.settings.delete_confirmation_title')}
                         </DialogTitle>
                         <DialogDescription>
-                            Once your account is deleted, all of its resources
-                            and data will also be permanently deleted. Please
-                            enter your password to confirm you would like to
-                            permanently delete your account.
+                            {__(
+                                'messages.settings.delete_confirmation_description',
+                            )}
                         </DialogDescription>
 
                         <Form
@@ -72,14 +75,16 @@ export default function DeleteUser() {
                                             htmlFor="password"
                                             className="sr-only"
                                         >
-                                            Password
+                                            {__('messages.form.password')}
                                         </Label>
 
                                         <PasswordInput
                                             id="password"
                                             name="password"
                                             ref={passwordInput}
-                                            placeholder="Password"
+                                            placeholder={__(
+                                                'messages.form.password',
+                                            )}
                                             autoComplete="current-password"
                                         />
 
@@ -97,7 +102,7 @@ export default function DeleteUser() {
                                                 />
                                             }
                                         >
-                                            Cancel
+                                            {__('messages.form.cancel')}
                                         </DialogClose>
 
                                         <Button
@@ -106,7 +111,9 @@ export default function DeleteUser() {
                                             disabled={processing}
                                             data-test="confirm-delete-user-button"
                                         >
-                                            Delete account
+                                            {__(
+                                                'messages.settings.delete_account',
+                                            )}
                                         </Button>
                                     </DialogFooter>
                                 </>

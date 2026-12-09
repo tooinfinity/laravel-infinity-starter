@@ -9,12 +9,22 @@ import {
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
+import { useTranslations } from '@tooinfinity/lingua-react';
 
 export function Breadcrumbs({
     breadcrumbs,
 }: {
     breadcrumbs: BreadcrumbItemType[];
 }) {
+    const { __ } = useTranslations();
+    const localizedTitles: Record<string, string> = {
+        Dashboard: __('messages.dashboard'),
+        Settings: __('messages.settings.title'),
+        'Profile settings': __('messages.settings.profile_title'),
+        'Security settings': __('messages.settings.security_title'),
+        'Appearance settings': __('messages.settings.appearance_title'),
+    };
+
     return (
         <>
             {breadcrumbs.length > 0 && (
@@ -28,7 +38,8 @@ export function Breadcrumbs({
                                     <BreadcrumbItem>
                                         {isLast ? (
                                             <BreadcrumbPage>
-                                                {item.title}
+                                                {localizedTitles[item.title] ??
+                                                    item.title}
                                             </BreadcrumbPage>
                                         ) : (
                                             <BreadcrumbLink
@@ -36,7 +47,8 @@ export function Breadcrumbs({
                                                     <Link href={item.href} />
                                                 }
                                             >
-                                                {item.title}
+                                                {localizedTitles[item.title] ??
+                                                    item.title}
                                             </BreadcrumbLink>
                                         )}
                                     </BreadcrumbItem>

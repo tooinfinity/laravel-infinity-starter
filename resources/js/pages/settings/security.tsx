@@ -7,25 +7,29 @@ import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/security';
+import { useTranslations } from '@tooinfinity/lingua-react';
 type Props = {
     passwordRules: string;
 };
 
 export default function Security(props: Props) {
+    const { __ } = useTranslations();
     const passwordInput = useRef<HTMLInputElement>(null);
     const currentPasswordInput = useRef<HTMLInputElement>(null);
 
     return (
         <>
-            <Head title="Security settings" />
+            <Head title={__('messages.settings.security_title')} />
 
-            <h1 className="sr-only">Security settings</h1>
+            <h1 className="sr-only">
+                {__('messages.settings.security_title')}
+            </h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Update password"
-                    description="Ensure your account is using a long, random password to stay secure"
+                    title={__('messages.settings.update_password')}
+                    description={__('messages.settings.password_description')}
                 />
 
                 <Form
@@ -54,7 +58,7 @@ export default function Security(props: Props) {
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="current_password">
-                                    Current password
+                                    {__('messages.form.current_password')}
                                 </Label>
 
                                 <PasswordInput
@@ -63,14 +67,18 @@ export default function Security(props: Props) {
                                     name="current_password"
                                     className="mt-1 block w-full"
                                     autoComplete="current-password"
-                                    placeholder="Current password"
+                                    placeholder={__(
+                                        'messages.form.current_password',
+                                    )}
                                 />
 
                                 <InputError message={errors.current_password} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password">New password</Label>
+                                <Label htmlFor="password">
+                                    {__('messages.form.new_password')}
+                                </Label>
 
                                 <PasswordInput
                                     id="password"
@@ -78,7 +86,9 @@ export default function Security(props: Props) {
                                     name="password"
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
-                                    placeholder="New password"
+                                    placeholder={__(
+                                        'messages.form.new_password',
+                                    )}
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -87,7 +97,7 @@ export default function Security(props: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password_confirmation">
-                                    Confirm password
+                                    {__('messages.form.confirm_password')}
                                 </Label>
 
                                 <PasswordInput
@@ -95,7 +105,9 @@ export default function Security(props: Props) {
                                     name="password_confirmation"
                                     className="mt-1 block w-full"
                                     autoComplete="new-password"
-                                    placeholder="Confirm password"
+                                    placeholder={__(
+                                        'messages.form.confirm_password',
+                                    )}
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -110,7 +122,7 @@ export default function Security(props: Props) {
                                     disabled={processing}
                                     data-test="update-password-button"
                                 >
-                                    Save
+                                    {__('messages.form.save')}
                                 </Button>
                             </div>
                         </>

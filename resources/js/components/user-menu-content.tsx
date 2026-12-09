@@ -10,6 +10,7 @@ import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
+import { useTranslations } from '@tooinfinity/lingua-react';
 import type { User } from '@/types';
 
 type Props = {
@@ -18,6 +19,7 @@ type Props = {
 
 export function UserMenuContent({ user }: Props) {
     const cleanup = useMobileNavigation();
+    const { __ } = useTranslations();
 
     const handleLogout = () => {
         cleanup();
@@ -44,7 +46,7 @@ export function UserMenuContent({ user }: Props) {
                     }
                 >
                     <Settings className="mr-2" />
-                    Settings
+                    {__('messages.account_menu.settings')}
                 </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -60,7 +62,7 @@ export function UserMenuContent({ user }: Props) {
                 }
             >
                 <LogOut className="mr-2" />
-                Log out
+                {__('messages.account_menu.log_out')}
             </DropdownMenuItem>
         </>
     );

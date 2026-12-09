@@ -1,4 +1,4 @@
-import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group"
+import * as ToggleGroupPrimitive from "@ui-sdk/react/toggle"
 import { type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
@@ -18,11 +18,16 @@ function ToggleGroup({
   size,
   children,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
-  VariantProps<typeof toggleVariants>) {
+}: Omit<
+  React.ComponentProps<typeof ToggleGroupPrimitive.ToggleGroup>,
+  "className" | "children"
+> &
+  VariantProps<typeof toggleVariants> & {
+    className?: string
+    children?: React.ReactNode
+  }) {
   return (
-    <ToggleGroupPrimitive.Root
-      data-slot="toggle-group"
+    <ToggleGroupPrimitive.ToggleGroup
       data-variant={variant}
       data-size={size}
       className={cn(
@@ -34,7 +39,7 @@ function ToggleGroup({
       <ToggleGroupContext.Provider value={{ variant, size }}>
         {children}
       </ToggleGroupContext.Provider>
-    </ToggleGroupPrimitive.Root>
+    </ToggleGroupPrimitive.ToggleGroup>
   )
 }
 
@@ -44,13 +49,18 @@ function ToggleGroupItem({
   variant,
   size,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
-  VariantProps<typeof toggleVariants>) {
+}: Omit<
+  React.ComponentProps<typeof ToggleGroupPrimitive.Toggle>,
+  "className" | "children"
+> &
+  VariantProps<typeof toggleVariants> & {
+    className?: string
+    children?: React.ReactNode
+  }) {
   const context = React.useContext(ToggleGroupContext)
 
   return (
-    <ToggleGroupPrimitive.Item
-      data-slot="toggle-group-item"
+    <ToggleGroupPrimitive.Toggle
       data-variant={context.variant || variant}
       data-size={context.size || size}
       className={cn(
@@ -64,7 +74,7 @@ function ToggleGroupItem({
       {...props}
     >
       {children}
-    </ToggleGroupPrimitive.Item>
+    </ToggleGroupPrimitive.Toggle>
   )
 }
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e563e31bb0581f8b51c7404524711817",
+    "content-hash": "82720bc0b290bbd33c7da3e58499fc27",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -7652,6 +7652,73 @@
             },
             "time": "2025-12-02T11:56:42+00:00",
             "published-time": "2025-12-11T21:29:16+00:00"
+        },
+        {
+            "name": "tooinfinity/lingua",
+            "version": "v1.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tooinfinity/lingua.git",
+                "reference": "1e7803c49495985b9c3c24e8b0378d36cc8d5577"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tooinfinity/lingua/zipball/1e7803c49495985b9c3c24e8b0378d36cc8d5577",
+                "reference": "1e7803c49495985b9c3c24e8b0378d36cc8d5577",
+                "shasum": ""
+            },
+            "require": {
+                "inertiajs/inertia-laravel": "^2.0.19|^3.0",
+                "laravel/framework": "^12.0|^13.0",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.24.0",
+                "orchestra/testbench": "^10.9.0|^11.0",
+                "pestphp/pest": "^4.1.0",
+                "pestphp/pest-plugin-type-coverage": "^4.0.2",
+                "phpstan/phpstan": "^2.0 <2.1.34",
+                "rector/rector": "^2.3.1",
+                "symfony/var-dumper": "^7.3.3"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "TooInfinity\\Lingua\\LinguaServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TooInfinity\\Lingua\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Zero-config localization for Laravel 12 and 13 with Inertia.js 2 and 3",
+            "keywords": [
+                "i18n",
+                "inertia",
+                "laravel",
+                "localization",
+                "react",
+                "rtl"
+            ],
+            "support": {
+                "issues": "https://github.com/tooinfinity/lingua/issues",
+                "source": "https://github.com/tooinfinity/lingua/tree/v1.3.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/tooinfinity",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-06T22:45:17+00:00",
+            "published-time": "2026-12-06T22:46:21+00:00"
         },
         {
             "name": "vlucas/phpdotenv",

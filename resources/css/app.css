@@ -1,5 +1,6 @@
 @import '@ui-sdk/core/layer.css';
 @import 'tailwindcss';
+@plugin 'tailwindcss-rtl';
 
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';

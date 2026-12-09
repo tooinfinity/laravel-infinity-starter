@@ -27,6 +27,7 @@
         "@radix-ui/react-toggle-group": "^1.1.2",
         "@radix-ui/react-tooltip": "^1.1.8",
         "@tailwindcss/vite": "^4.1.11",
+        "@tooinfinity/lingua-react": "^2.1.0",
         "@types/react": "^19.2.0",
         "@types/react-dom": "^19.2.0",
         "@ui-sdk/core": "^0.1.0-beta.24",
@@ -52,6 +53,7 @@
         "@types/node": "^22.13.5",
         "oxc-transform-react": "^0.156.0",
         "shadcn": "^4.24.0",
+        "tailwindcss-rtl": "^1.0.0",
         "vite-plus": "1.8.0"
     },
     "optionalDependencies": {

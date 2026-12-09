@@ -1,0 +1,141 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    /*
+    |--------------------------------------------------------------------------
+    | Supported Locales
+    |--------------------------------------------------------------------------
+    |
+    | An array of locale codes that your application supports.
+    |
+    */
+    'locales' => ['en', 'fr', 'ar'],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Default Locale
+    |--------------------------------------------------------------------------
+    |
+    | The default locale to use when no locale can be resolved. It must be
+    | included in the supported locales list above. Set to null to use
+    | config('app.locale'), which must also be supported.
+    |
+    */
+    'default' => 'en',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Resolver Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configuration options for each locale resolver.
+    |
+    */
+    'resolvers' => [
+        'session' => [
+            'key' => 'lingua.locale', // Session key to store the locale
+        ],
+
+        'cookie' => [
+            'key' => 'lingua_locale',  // Cookie name
+            'persist_on_set' => false, // Set cookie when Lingua::setLocale() is called
+            'ttl_minutes' => 60 * 24 * 30, // Cookie lifetime in minutes (30 days)
+        ],
+
+        'accept_language' => [
+            'enabled' => true, // Resolve locale from the HTTP Accept-Language request header
+        ],
+
+        'custom' => [], // Custom LocaleResolverInterface class names, tried after built-in resolvers
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Route Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configuration for the package's locale switching routes.
+    |
+    */
+    'routes' => [
+        'enabled' => true,  // Set it false to disable package routes
+        'prefix' => '',     // Route prefix (e.g., 'api' or 'admin')
+        'middleware' => ['web'],  // Middleware to apply to routes
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Middleware Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configuration for automatic middleware registration.
+    |
+    */
+    'middleware' => [
+        'auto_register' => false, // Register explicitly in bootstrap/app.php
+        'group' => 'web',         // Middleware group to append to (e.g., 'web', 'api')
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Controller Override
+    |--------------------------------------------------------------------------
+    |
+    | Override the default locale switching controller with your own.
+    | Set to null to use the default package controller.
+    |
+    */
+    'controller' => null,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Translation Driver
+    |--------------------------------------------------------------------------
+    |
+    | The driver to use for loading translations. Supported drivers: 'php', 'json'.
+    | - 'php': Loads translations from PHP files in lang/{locale}/*.php
+    | - 'json': Loads translations from JSON file at lang/{locale}.json
+    |
+    */
+    'translation_driver' => 'php',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Frontend Translation Groups
+    |--------------------------------------------------------------------------
+    |
+    | PHP translation groups to omit from the translations shared by the
+    | middleware. These groups remain available to server-side Lingua APIs.
+    | JSON translations have no group concept, so this option does not affect
+    | the JSON driver.
+    |
+    */
+    'excluded_groups' => [],
+
+    /*
+    |--------------------------------------------------------------------------
+    | RTL (Right-to-Left) Locales
+    |--------------------------------------------------------------------------
+    |
+    | An array of locale codes that use right-to-left text direction.
+    | These are checked using the base language code (e.g., 'ar' matches 'ar_SA').
+    |
+    | Common RTL languages:
+    | - ar: Arabic
+    | - he: Hebrew
+    | - fa: Persian/Farsi
+    | - ur: Urdu
+    | - ps: Pashto
+    | - sd: Sindhi
+    | - ku: Kurdish (Sorani)
+    | - ug: Uyghur
+    | - yi: Yiddish
+    | - prs: Dari
+    | - dv: Dhivehi (Maldivian)
+    |
+    */
+    'rtl_locales' => ['ar'],
+
+];

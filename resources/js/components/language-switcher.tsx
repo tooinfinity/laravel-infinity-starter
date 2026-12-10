@@ -1,6 +1,13 @@
 import { useEffect } from 'react';
 import { router } from '@inertiajs/react';
 import { useTranslations } from '@tooinfinity/lingua-react';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 
 const languageNames: Record<string, string> = {
     en: 'English',
@@ -18,21 +25,29 @@ export function LanguageSwitcher() {
     }, [direction, locale]);
 
     return (
-        <select
-            aria-label={__('messages.language')}
-            className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+        <Select
             value={locale}
-            onChange={(event) =>
-                router.post(localeSwitchEndpoint, {
-                    locale: event.target.value,
-                })
-            }
+            onValueChange={(selectedLocale) => {
+                if (selectedLocale) {
+                    router.post(localeSwitchEndpoint, {
+                        locale: selectedLocale,
+                    });
+                }
+            }}
         >
-            {locales.map((supportedLocale) => (
-                <option key={supportedLocale} value={supportedLocale}>
-                    {languageNames[supportedLocale] ?? supportedLocale}
-                </option>
-            ))}
-        </select>
+            <SelectTrigger
+                aria-label={__('messages.language')}
+                className="h-9 min-w-[112px]"
+            >
+                <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end">
+                {locales.map((supportedLocale) => (
+                    <SelectItem key={supportedLocale} value={supportedLocale}>
+                        {languageNames[supportedLocale] ?? supportedLocale}
+                    </SelectItem>
+                ))}
+            </SelectContent>
+        </Select>
     );
 }

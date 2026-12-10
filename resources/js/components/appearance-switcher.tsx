@@ -53,7 +53,7 @@ export function AppearanceSwitcher() {
         >
             <SelectTrigger
                 aria-label={__('messages.settings.appearance')}
-                className="size-9 p-0"
+                className="size-9 justify-center p-0 [&>svg:last-child]:hidden"
             >
                 <AppearanceIcon aria-hidden="true" />
             </SelectTrigger>

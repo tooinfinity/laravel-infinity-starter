@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { Globe, Sun } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
@@ -6,6 +7,7 @@ import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
+import { edit as editLanguage } from '@/routes/language';
 import { edit } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import { useTranslations } from '@tooinfinity/lingua-react';
@@ -28,7 +30,12 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
         {
             title: __('messages.settings.appearance'),
             href: editAppearance(),
-            icon: null,
+            icon: Sun,
+        },
+        {
+            title: __('messages.settings.language'),
+            href: editLanguage(),
+            icon: Globe,
         },
     ];
 

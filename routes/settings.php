@@ -26,4 +26,5 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
         ->name('user-password.update');
 
     Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
+    Route::inertia('settings/language', 'settings/language')->name('language.edit');
 });

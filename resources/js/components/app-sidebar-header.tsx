@@ -1,4 +1,5 @@
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { AppearanceSwitcher } from '@/components/appearance-switcher';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
@@ -14,7 +15,10 @@ export function AppSidebarHeader({
                 <SidebarTrigger className="-ml-1 shrink-0" />
                 <Breadcrumbs breadcrumbs={breadcrumbs} />
             </div>
-            <LanguageSwitcher />
+            <div className="flex shrink-0 items-center gap-2">
+                <AppearanceSwitcher />
+                <LanguageSwitcher />
+            </div>
         </header>
     );
 }

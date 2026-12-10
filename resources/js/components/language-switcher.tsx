@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { router } from '@inertiajs/react';
+import { Globe } from 'lucide-react';
 import { useTranslations } from '@tooinfinity/lingua-react';
 import {
     Select,
@@ -39,6 +40,7 @@ export function LanguageSwitcher() {
                 aria-label={__('messages.language')}
                 className="h-9 min-w-[112px]"
             >
+                <Globe aria-hidden="true" className="size-4 shrink-0" />
                 <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">

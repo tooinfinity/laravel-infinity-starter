@@ -23,6 +23,7 @@ export function Breadcrumbs({
         'Profile settings': __('messages.settings.profile_title'),
         'Security settings': __('messages.settings.security_title'),
         'Appearance settings': __('messages.settings.appearance_title'),
+        'Language settings': __('messages.settings.language_title'),
     };
 
     return (
